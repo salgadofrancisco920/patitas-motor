@@ -1,3 +1,5 @@
+const Nodo = require("./Nodo");
+
 class ListaEnlazada {
     constructor() {
         this.cabeza = null;
@@ -5,22 +7,27 @@ class ListaEnlazada {
         this.tamanio = 0;
 }
 
-agregarAlfinal(dato) {
-    if (this.estaVacia) return;
-
-    const newnodo = new Nodo(dato);
-    this.cola.siguiente = newnodo;
-    this.cola = newnodo;
-    this.cola.siguiente = null;
+agregarAlFinal(dato) {
+    const nuevo = new Nodo(dato);
+    if (this.estaVacia()) {
+        this.cabeza = nuevo;
+        this.cola = nuevo;
+    } else {
+        this.cola.siguiente = nuevo;
+        this.cola = nuevo;
+    }
     this.tamanio++;
 }
 
-agregarAlinicio(dato) {
-    if (this.estaVacia) return;
-
-    const newnodo1 = new Nodo(dato);
-    newnodo1.siguiente = this.cabeza;
-    this.cabeza = newnodo1;
+agregarAlInicio(dato) {
+    const nuevo = new Nodo(dato);
+    if (this.estaVacia()) {
+        this.cabeza = nuevo;
+        this.cola = nuevo;
+    } else {
+        nuevo.siguiente = this.cabeza;
+        this.cabeza = nuevo;
+    }
     this.tamanio++;
 }
 
@@ -41,7 +48,7 @@ aArreglo() {
 }
 
 estaVacia() {
-    return this.cabeza === 0;
+    return this.cabeza === null;
 }
 
 obtenerTamanio(){

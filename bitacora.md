@@ -1,39 +1,71 @@
-Patitas-motor
+# Bitácora — Patitas Motor
 
-Minireto 1
+## Minireto 1 — El repositorio y el nodo
 
-Diagramas de nodos
-Cabeza -> Vacunacion | 85.000 -> Control de peso | 40.000 -> Limpieza dental | 150.000 -> null
+### Diagrama de nodos
 
---Perder un enlace
-Al asignar null al primer nodo y recorrer la lista solo se imprime en consola al primer nodo, asi mismo solo se toma el valor del costo del primer nodo al hacer la sumatoria.
+Cabeza → [Vacunación | $85.000] → [Control de peso | $40.000] → [Limpieza dental | $150.000] → null
 
-Minireto 2
+### Costo total de las atenciones
 
-Agregar al final:
+El costo total de las tres atenciones es de $275.000.
 
-Lista vacia:| Cabeza, Cola --> Nuevo |
+### ¿Qué sucede al perder un enlace?
 
-* Como antes no habia nada, el nuevo nodo pasa a ser tanto el primero como el ultimo.
+Al asignar `null` a la propiedad `siguiente` del primer nodo, se pierde la conexión con los demás nodos. Al recorrer la lista, solamente se imprime la primera atención y se toma su costo para realizar la sumatoria.
 
-Lista con un nodo:| Actual --> Nuevo <-- cola |
+### Aprendizaje
 
-* El nodo que ya estaba ahora enlaza hacia (Nuevo). la (Cola) se mueve a (NUevo) porque ahora el es el ultimo, y (cabeza) no se toca porque sigue siendo el primero.
+Comprendí cómo se conectan los nodos y la importancia de mantener sus enlaces para recorrer correctamente una lista.
 
-Lista con varios nodos:| Actual --> Nodo --> Ultimo --> Nuevo <-- cola |
+---
 
-* (Cabeza no cambia) El que antes era el utlimo ahora apunta a (Nuevo) y (Cola) pasa a señalar a (Nuevo).
+## Minireto 2 — Lista enlazada
 
-Agregar al inicio:
+### Diagramas de inserción
 
-Lista vacia:| Cabeza, Cola --> Nuevo |
+**Lista vacía:**
 
-* Igual que en "Agregar al final" si la lista estaba vacia, el unico nodo es CAbeza y Cola al mismo tiempo.
+Cabeza → null
 
-Lista con un nodo:| Cabeza --> Nuevo --> Actual |
+Cola → null
 
-* (Nuevo)se pone delante de (Actual) apuntando hacia el y (Cabeza) se mueve para señalar a (Nuevo).La (Cola) se queda en (Actual) porque sigue siendo el ultimo.
+**Inserción del primer nodo:**
 
-Lista con varios nodos:|  Cabeza --> NUevo --> Primero --> ... |
+Cabeza → [A] ← Cola
 
-* (Nuevo) apunta hacia quien antes era el primero (Primero) y (Cabeza) se ctualiza a (Nuevo). La (Cola) no cambia porque el final de la lista sigue intacto.
+**Inserción al final:**
+
+Cabeza → [A] → [B] ← Cola
+
+**Inserción al inicio:**
+
+Cabeza → [C] → [A] → [B] ← Cola
+
+### Casos de prueba
+
+| Caso | Lista esperada | Cabeza | Cola | Tamaño |
+|---|---|---|---|---|
+| 1 | Vacía | null | null | 0 |
+| 2 | A | A | A | 1 |
+| 3 | A, B | A | B | 2 |
+| 4 | C, A, B | C | B | 3 |
+| 5 | A | A | A | 1 |
+| 6 | B, A | B | A | 2 |
+
+**Resultado:** Los seis casos de prueba fueron ejecutados correctamente. Se verificó el contenido de la lista, la cabeza, la cola y el tamaño después de cada inserción.
+
+### Complejidad de los métodos
+
+| Método | Tiempo | Justificación |
+|---|---|---|
+| agregarAlFinal | O(1) | Accede directamente a la cola. |
+| agregarAlInicio | O(1) | Accede directamente a la cabeza. |
+| recorrer | O(n) | Recorre todos los nodos. |
+| aArreglo | O(n) | Recorre los nodos y guarda sus datos en un arreglo. |
+| estaVacia | O(1) | Comprueba si la cabeza es null. |
+| obtenerTamanio | O(1) | Devuelve el tamaño almacenado. |
+
+### Aprendizaje
+
+Comprendí que las inserciones al inicio y al final no necesitan recorrer toda la lista porque tenemos referencias directas a la cabeza y la cola. También aprendí a actualizar el tamaño de la lista después de cada inserción.
