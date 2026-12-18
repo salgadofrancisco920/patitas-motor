@@ -254,3 +254,44 @@ Los promedios obtenidos mediante el programa coincidieron con el cálculo manual
 ### Aprendizaje
 
 Comprendí cómo utilizar dos colas para gestionar diferentes prioridades, respetando el orden de llegada dentro de cada una y calculando los tiempos de espera.
+
+---
+
+## Minireto 7 — Deshacer y rehacer: la pila
+
+### Implementación
+
+Se implementó una pila utilizando un arreglo y el principio LIFO. Se utilizaron dos pilas para almacenar las acciones de deshacer y rehacer.
+
+### Traza de las operaciones
+
+| Paso | Operación | Historial | Deshacer | Rehacer |
+|---|---|---|---|---|
+| 1 | Agregar A | A | +A | Vacía |
+| 2 | Agregar B | A, B | +A, +B | Vacía |
+| 3 | Eliminar A | B | +A, +B, -A | Vacía |
+| 4 | Deshacer | A, B | +A, +B | -A |
+| 5 | Deshacer | A | +A | -A, +B |
+| 6 | Rehacer | A, B | +A, +B | -A |
+| 7 | Agregar C | A, B, C | +A, +B, +C | Vacía |
+| 8 | Rehacer | A, B, C | +A, +B, +C | Vacía |
+
+El símbolo + representa una inserción y el símbolo - representa una eliminación.
+
+### Complejidad de la pila
+
+| Método | Tiempo | Justificación |
+|---|---|---|
+| apilar | O(1) amortizado | Agrega al final del arreglo. |
+| desapilar | O(1) | Retira el último elemento. |
+| verTope | O(1) | Consulta el último elemento. |
+| estaVacia | O(1) | Comprueba la longitud. |
+| tamanio | O(1) | Devuelve la longitud del arreglo. |
+
+### Resultados
+
+Después de agregar C, la pila de rehacer quedó vacía. El último intento de rehacer no modificó el historial. Las operaciones de deshacer y rehacer sobre pilas vacías devolvieron null.
+
+### Aprendizaje
+
+Comprendí cómo utilizar dos pilas para revertir y recuperar acciones, manteniendo el orden de las atenciones del historial clínico.
