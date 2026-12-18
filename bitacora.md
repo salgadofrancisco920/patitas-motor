@@ -330,3 +330,46 @@ Se comprobó que al intentar llamar al siguiente turno con las colas vacías, el
 ### Aprendizaje
 
 Comprendí cómo integrar diferentes estructuras de datos dentro de un mismo sistema y cómo utilizarlas para resolver necesidades de un caso real.
+
+## Día 3 - Minireto 9: El catálogo de servicios anidado
+
+### Diseño previo de las funciones recursivas
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| contarServicios | Categoría sin subcategorías | Contar los servicios de cada subcategoría | Sumar los servicios propios y los de las subcategorías |
+| listarCatalogo | Categoría sin subcategorías | Recorrer cada subcategoría aumentando el nivel | Mostrar categorías y servicios con su respectiva sangría |
+| profundidad | Categoría sin subcategorías, retorna 1 | Calcular la profundidad de cada subcategoría | Tomar la profundidad mayor y sumarle 1 |
+
+### Traza de la pila de llamadas
+
+contarServicios(Cirugías)
+    Servicios propios: 0
+    contarServicios(Esterilización)
+        Servicios propios: 2
+        Retorna 2
+    contarServicios(Limpieza dental)
+        Servicios propios: 1
+        Retorna 1
+    Retorna 0 + 2 + 1 = 3
+
+### Resultados de las pruebas
+
+| Prueba | Resultado esperado | Resultado obtenido |
+|---|---|---|
+| Cantidad original de servicios | 9 | 9 |
+| Profundidad original | 3 | 3 |
+| Servicios con Oftalmología | 10 | 10 |
+| Nueva profundidad | 4 | 4 |
+
+### Error encontrado y solución
+
+Al agregar Oftalmología se presentó un TypeError.
+Se corrigió la estructura de la categoría Especializada
+y se ejecutó nuevamente el catálogo.
+
+### Conclusión
+
+Las funciones recursivas permiten recorrer el catálogo
+sin importar su profundidad. Al agregar Oftalmología,
+las tres funciones se adaptaron sin modificar su lógica.
