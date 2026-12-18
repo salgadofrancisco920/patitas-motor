@@ -69,3 +69,56 @@ Cabeza → [C] → [A] → [B] ← Cola
 ### Aprendizaje
 
 Comprendí que las inserciones al inicio y al final no necesitan recorrer toda la lista porque tenemos referencias directas a la cabeza y la cola. También aprendí a actualizar el tamaño de la lista después de cada inserción.
+
+---
+
+## Minireto 3 — Corregir el historial sin romper la cadena
+
+### Diagramas de eliminación
+
+**Eliminar la cabeza:**
+
+Antes: Cabeza → [A] → [B] → [C] ← Cola
+
+Después: Cabeza → [B] → [C] ← Cola
+
+**Eliminar un nodo intermedio:**
+
+Antes: Cabeza → [A] → [B] → [C] ← Cola
+
+Después: Cabeza → [A] → [C] ← Cola
+
+**Eliminar la cola:**
+
+Antes: Cabeza → [A] → [B] → [C] ← Cola
+
+Después: Cabeza → [A] → [B] ← Cola
+
+### Casos de prueba
+
+| Caso | Operación | Lista resultante | Tamaño | Resultado |
+|---|---|---|---|---|
+| 1 | Eliminar en lista vacía | Vacía | 0 | Correcto |
+| 2 | Eliminar el único nodo | Vacía | 0 | Correcto |
+| 3 | Eliminar la cabeza | B, C | 2 | Correcto |
+| 4 | Eliminar la cola | B | 1 | Correcto |
+| 5 | Eliminar un dato inexistente | B | 1 | Correcto |
+| 6 | Insertar después de la cola | B, D | 2 | Correcto |
+
+Se verificaron correctamente los seis casos, las referencias de cabeza y cola, el tamaño y las pruebas de búsqueda.
+
+### Complejidad de los métodos
+
+| Método | Tiempo | Espacio auxiliar | Justificación |
+|---|---|---|---|
+| buscar | O(n) | O(1) | Puede recorrer toda la lista para encontrar un dato. |
+| insertarDespues | O(n) | O(1) | Primero busca el nodo y después modifica los enlaces. |
+| eliminar | O(n) | O(1) | Recorre la lista utilizando el nodo actual y el anterior. |
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+
+Porque una lista simplemente enlazada no tiene referencias hacia atrás. Es necesario encontrar el nodo anterior a la cola para actualizar su enlace y convertirlo en la nueva cola.
+
+### Aprendizaje
+
+Comprendí cómo buscar, insertar y eliminar nodos sin perder las conexiones de la lista y cómo manejar los casos borde.
