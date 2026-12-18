@@ -409,7 +409,7 @@ node pruebas/recursividad.js
 | rutaDeServicio | O(c + s + h²) | O(h) |
 | sumarPrecios | O(c + s) | O(h) |
 | precioPaquete | O(c + s) | O(h) |
-| serviciosEnRango | O(c + s × h) | O(s + h) |
+| serviciosEnRango | O(c + c × s) | O(s + h) |
 
 ### Referencias
 

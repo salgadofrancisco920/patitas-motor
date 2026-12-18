@@ -468,6 +468,44 @@ La pila de llamadas conserva los nodos pendientes y
 permite imprimirlos en orden inverso sin utilizar
 arreglos ni pilas explícitas.
 
+### Traza de la pila de llamadas
+
+Para el historial de Lola, que contiene dos atenciones:
+
+**Función tamanioRecursivo:**
+
+```text
+contar(Consulta)
+    contar(Vacuna)
+        contar(null) → 0
+    retorna 1 + 0 = 1
+retorna 1 + 1 = 2
+```
+
+**Función costoTotalRecursivo:**
+
+```text
+sumar(Consulta: 60000)
+    sumar(Vacuna: 45000)
+        sumar(null) → 0
+    retorna 45000 + 0 = 45000
+retorna 60000 + 45000 = 105000
+```
+
+**Función imprimirAlReves:**
+
+```text
+imprimir(Consulta)
+    imprimir(Vacuna)
+        imprimir(null) → termina
+    imprime Vacuna
+imprime Consulta
+```
+
+El caso base ocurre cuando el nodo es null.
+Las llamadas pendientes se resuelven en orden inverso
+a medida que se libera la pila de llamadas.
+
 ### Prueba con 100.000 nodos
 
 - Tamaño obtenido mediante el contador: 100000.
@@ -556,7 +594,10 @@ los miniretos y organizar el proyecto para su entrega final.
 | Ejecución de simulacion.js | Correcta |
 | Ejecución de demo.js | Correcta |
 | Ejecución de reporte.js | Correcta |
-| Ejecución desde un clon limpio | Pendiente |
+| Pruebas generales | 41 correctas y 0 fallidas |
+| Pruebas individuales del editor | Correctas |
+| Prueba con 100.000 nodos | RangeError controlado |
+| Ejecución desde un clon limpio | Correcta |
 
 ### Reflexión final
 
