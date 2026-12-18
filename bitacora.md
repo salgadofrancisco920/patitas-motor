@@ -122,3 +122,37 @@ Porque una lista simplemente enlazada no tiene referencias hacia atrás. Es nece
 ### Aprendizaje
 
 Comprendí cómo buscar, insertar y eliminar nodos sin perder las conexiones de la lista y cómo manejar los casos borde.
+
+---
+
+## Minireto 4 — Patitas v0.1: historiales completos
+
+### Registro clínico
+
+Se implementó la clase RegistroClinico utilizando un objeto para almacenar una lista enlazada por cada mascota.
+
+### Resultados del reporte
+
+| Mascota | Atenciones | Costo total | Última vacunación esperada |
+|---|---|---|---|
+| Lola | 3 | $275.000 | 02/02 |
+| Toby | 3 | $265.000 | 05/04 |
+| Mila | 2 | $280.000 | Sin registro |
+
+### Comparación entre lista enlazada y arreglo
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1) | O(1) amortizado |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder a la atención número k | O(n) | O(1) |
+| Buscar | O(n) | O(n) |
+| Eliminar la primera atención | O(1) | O(n) |
+
+### Justificación
+
+La lista enlazada permite agregar atenciones al inicio y al final sin desplazar los demás elementos. Por otro lado, un arreglo permite acceder directamente a una posición mediante su índice.
+
+### Aprendizaje
+
+Comprendí cómo utilizar varias listas enlazadas dentro de un registro clínico y generar reportes con la información de cada mascota.
