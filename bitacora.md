@@ -507,3 +507,71 @@ La recursividad permite resolver operaciones sobre
 listas enlazadas de forma sencilla, pero las versiones
 iterativas son más seguras para grandes cantidades
 de datos.
+
+## Día 3 - Minireto 12: Patitas Motor v1.0
+
+### Objetivo
+
+Integrar todas las funcionalidades desarrolladas durante
+los miniretos y organizar el proyecto para su entrega final.
+
+### Actividades realizadas
+
+- Organización de las carpetas estructuras y dominio.
+- Actualización de las rutas de importación.
+- Creación de demo.js con las cinco secciones requeridas.
+- Integración de las pruebas generales en pruebas/todo.js.
+- Verificación de la simulación y el reporte clínico.
+
+### Errores encontrados y soluciones
+
+| Error | Solución |
+|---|---|
+| MODULE_NOT_FOUND | Corrección de las rutas de importación |
+| simularManana is not a function | Corrección de la declaración y exportación de la función |
+| Duplicación de historiales | Uso de require.main === module |
+
+### Resumen de los 12 miniretos
+
+| Minireto | Desarrollo | Decisión técnica |
+|---|---|---|
+| 1 | Nodos | Almacenar datos y referencias |
+| 2 | Historial clínico | Utilizar listas enlazadas |
+| 3 | Corrección de historiales | Buscar, insertar y eliminar nodos |
+| 4 | Patitas v0.1 | Organizar historiales por mascota |
+| 5 | Sala de espera | Utilizar colas FIFO |
+| 6 | Urgencias | Separar turnos mediante dos colas |
+| 7 | Deshacer y rehacer | Utilizar pilas LIFO |
+| 8 | Patitas v0.2 | Integrar recepción e historiales |
+| 9 | Catálogo anidado | Utilizar recursividad |
+| 10 | Rutas y paquetes | Aplicar búsqueda y suma recursiva |
+| 11 | Historial recursivo | Comparar iteración y recursividad |
+| 12 | Patitas v1.0 | Modularizar e integrar el proyecto |
+
+### Verificaciones realizadas
+
+| Verificación | Resultado |
+|---|---|
+| Importación de simularManana | Correcta |
+| Ejecución de simulacion.js | Correcta |
+| Ejecución de demo.js | Correcta |
+| Ejecución de reporte.js | Correcta |
+| Ejecución desde un clon limpio | Pendiente |
+
+### Reflexión final
+
+Durante este proyecto aprendí a elegir diferentes
+estructuras de datos dependiendo del problema que
+necesitaba resolver.
+
+Comprendí el funcionamiento de las listas enlazadas,
+las colas, las pilas y la recursividad. También entendí
+la importancia de analizar la complejidad de los
+algoritmos y realizar pruebas antes de entregar
+un proyecto.
+
+### Conclusión
+
+Patitas Motor v1.0 integra los conocimientos adquiridos
+durante los 12 miniretos en un sistema de gestión
+veterinaria modular.

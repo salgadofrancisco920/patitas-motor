@@ -169,6 +169,7 @@ function serviciosEnRango(categoria, min, max) {
     return resultados;
 }
 
+if (require.main === module) {
 console.log("Total de servicios:", contarServicios(catalogo));
 
 listarCatalogo(catalogo);
@@ -217,3 +218,15 @@ const oftalmologia = especializada.subcategorias.pop();
 console.log("Rango original:", serviciosEnRango(catalogo, 80000, 150000).length);
 
 especializada.subcategorias.push(oftalmologia);
+}
+
+module.exports = {
+    catalogo,
+    contarServicios,
+    listarCatalogo,
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango
+};

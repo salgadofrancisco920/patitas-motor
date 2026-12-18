@@ -1,4 +1,4 @@
-const Nodo = require('../src/Nodo');
+const Nodo = require('../src/estructuras/Nodo.js');
 
 const atencion = new Nodo({
     fecha:"02/02",
