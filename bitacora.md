@@ -295,3 +295,38 @@ Después de agregar C, la pila de rehacer quedó vacía. El último intento de r
 ### Aprendizaje
 
 Comprendí cómo utilizar dos pilas para revertir y recuperar acciones, manteniendo el orden de las atenciones del historial clínico.
+
+---
+
+## Minireto 8 — Patitas v0.2: la recepción completa
+
+### Integración de estructuras
+
+Se integraron las listas enlazadas, las colas y las pilas para gestionar la recepción y los historiales clínicos de las mascotas.
+
+### Corrección de errores
+
+Se simuló un error al registrar la atención de Luna en el historial de Toby. Se utilizó el método deshacer para retirar la atención equivocada y registrarla en el historial correcto.
+
+### Tabla de estructuras de datos
+
+| Estructura | Principio | Uso en Patitas | Complejidad |
+|---|---|---|---|
+| Lista enlazada | Secuencial | Historiales clínicos | Insertar al inicio y al final O(1), buscar y eliminar O(n) |
+| Cola | FIFO | Turnos de atención | Encolar y desencolar O(1) |
+| Pila | LIFO | Deshacer y rehacer acciones | Apilar O(1) amortizado y desapilar O(1) |
+
+### Validación de seguridad
+
+Se comprobó que al intentar llamar al siguiente turno con las colas vacías, el sistema muestra un mensaje indicando que no hay mascotas pendientes y termina sin errores.
+
+### Resultados
+
+- Los siete historiales clínicos contienen las atenciones correspondientes.
+- Toby no contiene la atención equivocada de Luna.
+- Luna tiene registrada su atención por intoxicación.
+- La validación de la cola vacía funciona correctamente.
+
+### Aprendizaje
+
+Comprendí cómo integrar diferentes estructuras de datos dentro de un mismo sistema y cómo utilizarlas para resolver necesidades de un caso real.

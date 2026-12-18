@@ -1,6 +1,12 @@
 const Recepcion = require("./Recepcion.js");
 
+const RegistroClinico = require("./RegistroClinico.js");
+const Editor = require("./Editor.js");
+
 const recepcion = new Recepcion();
+
+const registro = new RegistroClinico();
+const editor = new Editor(registro);
 
 const turnos = [
     { mascota: "Toby", llegada: 480, tipo: "General", motivo: "Control de vacunas" },
@@ -59,7 +65,25 @@ while (
         esperaGenerales += espera;
         cantidadGenerales++;
     }
+const atencion = {
+    hora: mostrarHora(hora),
+    motivo: turno.motivo,
+    tipo: turno.tipo
+};
 
+if (turno.mascota === "Luna") {
+    editor.agregar("Toby", atencion);
+
+    console.log("Error: atencion registrada en Toby");
+
+    editor.deshacer();
+
+    console.log("Error corregido con deshacer");
+
+    editor.agregar("Luna", atencion);
+} else {
+    editor.agregar(turno.mascota, atencion);
+}
     hora += 20;
 }
 
@@ -68,3 +92,21 @@ console.log("Promedio urgencias:",
 
 console.log("Promedio generales:",
     (esperaGenerales / cantidadGenerales).toFixed(2));
+
+    console.log("\nHISTORIALES CLINICOS");
+
+for (const mascota in registro.historiales) {
+    console.log("\nMascota:", mascota);
+
+    registro.historiales[mascota].recorrer(atencion => {
+        console.log(atencion);
+    });
+}
+
+console.log("\nVALIDACION DE SEGURIDAD");
+
+const siguiente = recepcion.llamarSiguiente();
+
+if (siguiente === null) {
+    console.log("No hay mascotas pendientes de atencion");
+}
