@@ -210,3 +210,47 @@ La cola enlazada es más eficiente al desencolar porque solamente cambia la refe
 ### Aprendizaje
 
 Comprendí el principio FIFO y comprobé mediante una medición real la diferencia de rendimiento entre una cola enlazada y un arreglo.
+
+---
+
+## Minireto 6 — Urgencias primero
+
+### Simulación manual
+
+Cada atención dura 20 minutos. Las urgencias tienen prioridad sobre las consultas generales, respetando el orden de llegada dentro de cada cola.
+
+| Mascota | Tipo | Llegada | Atención | Espera |
+|---|---|---|---|---|
+| Toby | General | 8:00 | 8:00 | 0 min |
+| Luna | Urgencia | 8:10 | 8:20 | 10 min |
+| Kira | Urgencia | 8:25 | 8:40 | 15 min |
+| Rocky | Urgencia | 9:00 | 9:00 | 0 min |
+| Max | General | 8:05 | 9:20 | 75 min |
+| Simón | General | 8:20 | 9:40 | 80 min |
+| Nala | General | 8:40 | 10:00 | 80 min |
+
+### Promedios esperados
+
+- Urgencias: 8,33 minutos.
+- Generales: 58,75 minutos.
+
+### Resultados de la simulación
+
+| Tipo de atención | Promedio manual | Promedio del programa |
+|---|---|---|
+| Urgencias | 8,33 min | 8,33 min |
+| Generales | 58,75 min | 58,75 min |
+
+Los promedios obtenidos mediante el programa coincidieron con el cálculo manual.
+
+### Complejidad
+
+| Método | Tiempo |
+|---|---|
+| registrarLlegada | O(1) |
+| llamarSiguiente | O(1) |
+| Simulación completa | O(n) |
+
+### Aprendizaje
+
+Comprendí cómo utilizar dos colas para gestionar diferentes prioridades, respetando el orden de llegada dentro de cada una y calculando los tiempos de espera.
