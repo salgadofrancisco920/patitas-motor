@@ -4,7 +4,7 @@ const atencion = new Nodo({
     fecha:"02/02",
     motivo:"Vacunacion",
     veterinario:"Dra.Rios",
-    costo:"80.000"
+    costo:"85.000"
 });
 
 const atencion1 = new Nodo({
