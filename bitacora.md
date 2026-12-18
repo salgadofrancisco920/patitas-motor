@@ -156,3 +156,57 @@ La lista enlazada permite agregar atenciones al inicio y al final sin desplazar 
 ### Aprendizaje
 
 Comprendí cómo utilizar varias listas enlazadas dentro de un registro clínico y generar reportes con la información de cada mascota.
+
+---
+
+## Minireto 5 — La sala de espera: una cola de turnos
+
+### Diagrama de la cola
+
+**Después de encolar a Lola, Toby y Mila:**
+
+Frente → [Lola] → [Toby] → [Mila] ← Final
+
+**Después de desencolar una vez:**
+
+Frente → [Toby] → [Mila] ← Final
+
+Lola sale primero porque fue la primera en llegar. Esto corresponde al principio FIFO.
+
+### Resultados de las pruebas
+
+- Se registraron cinco turnos correctamente.
+- El primer turno fue Lola.
+- El orden de atención fue Lola, Toby, Mila, Max y Luna.
+- Al desencolar una cola vacía se obtuvo null.
+- Las referencias frente y final quedaron en null.
+- El tamaño final fue 0.
+
+### Comparación de rendimiento
+
+Se realizó una prueba encolando y desencolando 100.000 turnos con ambas estructuras.
+
+| Estructura | Cantidad de turnos | Tiempo medido |
+|---|---:|---:|
+| Cola enlazada | 100.000 | 13.393 ms |
+| Arreglo | 100.000 | 761.389 ms |
+
+La cola enlazada fue aproximadamente 56,85 veces más rápida en esta prueba.
+
+### Complejidad de las operaciones
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar | O(1) | O(1) amortizado |
+| Desencolar | O(1) | O(n) |
+| Consultar el frente | O(1) | O(1) |
+| Comprobar si está vacía | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
+
+### Explicación
+
+La cola enlazada es más eficiente al desencolar porque solamente cambia la referencia del frente. En cambio, el arreglo utiliza shift(), que puede desplazar los elementos restantes.
+
+### Aprendizaje
+
+Comprendí el principio FIFO y comprobé mediante una medición real la diferencia de rendimiento entre una cola enlazada y un arreglo.
