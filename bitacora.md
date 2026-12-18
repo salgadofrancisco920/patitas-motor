@@ -373,3 +373,68 @@ y se ejecutó nuevamente el catálogo.
 Las funciones recursivas permiten recorrer el catálogo
 sin importar su profundidad. Al agregar Oftalmología,
 las tres funciones se adaptaron sin modificar su lógica.
+
+## Día 3 - Minireto 10: Buscar en profundidad
+
+### Funciones implementadas
+
+- buscarServicio: búsqueda recursiva con retorno temprano.
+- rutaDeServicio: construcción de rutas mediante arreglos.
+- sumarPrecios: suma recursiva de precios.
+- precioPaquete: aplicación del descuento una sola vez.
+- serviciosEnRango: búsqueda de servicios por precio.
+
+### Resultados de las pruebas
+
+| Prueba | Resultado obtenido |
+|---|---|
+| Buscar Consulta general | Servicio encontrado |
+| Buscar Consulta ocular | Servicio encontrado |
+| Buscar Peluquería | null |
+| Ruta de Gata | Patitas > Cirugías > Esterilización > Gata |
+| Ruta de Peluquería | null |
+| Paquete Cirugías | $702.000 |
+| Paquete Consultas | $441.000 |
+| Paquete Oftalmología | $90.000 |
+| Rango original | 5 servicios |
+| Rango con Oftalmología | 6 servicios |
+| Búsqueda en categoría vacía | null |
+| Ruta en categoría vacía | null |
+| Paquete vacío | 0 |
+| Rango sin coincidencias | [] |
+| Retorno temprano | Correcto |
+
+### Error del descuento repetido
+
+El paquete de Cirugías contiene:
+
+- Esterilización: $630.000.
+- Limpieza dental: $150.000.
+- Total: $780.000.
+
+Cálculo incorrecto aplicando el descuento en cada llamada:
+
+- Esterilización: 630000 * 0.90 = 567000.
+- Limpieza dental: 150000 * 0.90 = 135000.
+- Cirugías: (567000 + 135000) * 0.90 = 631800.
+
+Cálculo correcto:
+
+780000 * 0.90 = 702000.
+
+La diferencia es de $70.200.
+
+El error ocurre porque se aplica el descuento varias veces.
+Para evitarlo, se separó la suma recursiva del descuento.
+
+### Error encontrado durante el desarrollo
+
+Se presentó un ReferenceError relacionado con la variable
+categoria en sumarPrecios. Se revisó la declaración de
+la función y se corrigió el error.
+
+### Conclusión
+
+La recursividad permite buscar servicios, construir rutas,
+calcular paquetes y filtrar precios sin depender de una
+profundidad fija.
