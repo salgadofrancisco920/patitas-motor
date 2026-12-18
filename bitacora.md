@@ -438,3 +438,72 @@ la función y se corrigió el error.
 La recursividad permite buscar servicios, construir rutas,
 calcular paquetes y filtrar precios sin depender de una
 profundidad fija.
+
+## Día 3 - Minireto 11: El historial de forma recursiva
+
+### Funciones implementadas
+
+- tamanioRecursivo(): cuenta los nodos.
+- costoTotalRecursivo(): suma los costos de las atenciones.
+- buscarRecursivo(): busca una atención con retorno temprano.
+- imprimirAlReves(): imprime el historial en orden inverso.
+
+Todas las funciones utilizan como caso base un nodo null.
+
+### Resultados de las pruebas
+
+| Prueba | Lola | Toby | Mía |
+|---|---|---|---|
+| Tamaño igual | true | true | true |
+| Costo igual | true | true | true |
+| Búsqueda igual | true | true | true |
+| Costo total | $105.000 | $410.000 | $170.000 |
+
+### Impresión inversa
+
+La función imprimirAlReves() realiza primero la llamada
+recursiva y después imprime el dato del nodo.
+
+La pila de llamadas conserva los nodos pendientes y
+permite imprimirlos en orden inverso sin utilizar
+arreglos ni pilas explícitas.
+
+### Prueba con 100.000 nodos
+
+- Tamaño obtenido mediante el contador: 100000.
+- Resultado recursivo: RangeError: Maximum call stack size exceeded.
+
+El error ocurre porque cada llamada recursiva ocupa
+espacio en la pila de llamadas. Su memoria auxiliar
+es O(n), por lo que puede superar el límite de la pila.
+
+### Comparación de complejidad
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+|---|---|---|---|---|
+| Obtener tamaño | O(1) | O(1) | O(n) | O(n) |
+| Sumar costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) | O(n) | O(n) |
+
+La impresión inversa iterativa de referencia utilizaría
+una estructura auxiliar. No fue implementada.
+
+### Decisiones finales
+
+| Operación | Versión elegida | Justificación |
+|---|---|---|
+| Obtener tamaño | Contador original | Es más rápido y utiliza memoria constante |
+| Sumar costos | Iterativa | Evita el desbordamiento de pila |
+| Buscar | Iterativa | Utiliza menos memoria auxiliar |
+| Imprimir al revés | Recursiva | Es sencilla y no requiere estructuras auxiliares explícitas |
+
+La impresión recursiva se conserva para historiales
+pequeños debido al límite de la pila de llamadas.
+
+### Conclusión
+
+La recursividad permite resolver operaciones sobre
+listas enlazadas de forma sencilla, pero las versiones
+iterativas son más seguras para grandes cantidades
+de datos.
